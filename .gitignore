@@ -1,0 +1,21 @@
+# deps
+node_modules/
+contracts/lib/
+# build output
+contracts/out/
+contracts/cache/
+contracts/broadcast/*/31337/
+web/dist/
+relayer/dist/
+*.tsbuildinfo
+# env / secrets
+.env
+.env.*
+!.env.example
+# misc
+.DS_Store
+coverage/
+lcov.info
+
+# local analyzer toolchains (venv, rustup, aderyn source) — not shipped
+.tools/
