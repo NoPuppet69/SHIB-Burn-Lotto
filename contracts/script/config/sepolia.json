@@ -1,0 +1,42 @@
+{
+  "_notes": "Sepolia testnet: deploys MockSHIB (public burn(uint256) like mainnet SHIB, no permit, no pause, no owner, no blacklist, open faucet) and uses useTokenBurn=true so totalSupply drops. Chainlink VRF v2.5 Sepolia coordinator + 500 gwei key hash. Short 1-hour rounds for testing. Gas pool off (MockSHIB has no DEX liquidity).",
+  "name": "Burn Lotto (Sepolia test)",
+  "chainId": 11155111,
+  "token": "0x0000000000000000000000000000000000000000",
+  "deployMockToken": true,
+  "ticketPrice": "100000000000000000000000",
+  "roundDurationSeconds": 3600,
+  "firstRoundEnd": 0,
+  "claimWindowSeconds": 86400,
+  "randomnessTimeoutSeconds": 1800,
+  "minTicketsPerEntry": 1,
+  "maxTicketsPerWallet": 0,
+  "split": {
+    "winnerBps": 5000,
+    "burnBps": 5000,
+    "gasPoolBps": 0,
+    "feeBps": 0
+  },
+  "burnAddress": "0x000000000000000000000000000000000000dEaD",
+  "useTokenBurn": true,
+  "feeRecipient": "0x0000000000000000000000000000000000000000",
+  "unclaimedPolicy": "burn",
+  "relayedEntriesEnabled": true,
+  "randomness": {
+    "type": "chainlink",
+    "coordinator": "0x9DdfaCa8183c41ad55329BdeeD9F6A8d53168B1B",
+    "keyHash": "0x787d74caea10b2b357790d5b5247c2f63d1d91572a9846f780606e4d953677ae",
+    "subscriptionId": "0",
+    "callbackGasLimit": 500000,
+    "requestConfirmations": 3,
+    "nativePayment": false
+  },
+  "gasPool": {
+    "deploySwapper": false,
+    "receiver": "0x0000000000000000000000000000000000000000",
+    "router": "0x0000000000000000000000000000000000000000",
+    "wrappedNative": "0x0000000000000000000000000000000000000000",
+    "refillRecipient": "0x0000000000000000000000000000000000000000",
+    "keeper": "0x0000000000000000000000000000000000000000"
+  }
+}

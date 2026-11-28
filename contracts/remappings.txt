@@ -1,0 +1,3 @@
+@openzeppelin/contracts/=node_modules/@openzeppelin/contracts/
+@chainlink/contracts/src/v0.8/=vendor/chainlink/v0.8/
+forge-std/=lib/forge-std/src/

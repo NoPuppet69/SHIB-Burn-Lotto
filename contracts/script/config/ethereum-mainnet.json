@@ -1,0 +1,42 @@
+{
+  "_notes": "Ethereum mainnet, original SHIB 0x95aD61b0a150d79219dCF64E1E6Cc01f0B64C4cE (verified on-chain: symbol SHIB, 18 decimals, public burn(uint256) 0x42966c68, no permit, no pause, no owner, no blacklist). Default useTokenBurn=true so the lotto calls SHIB.burn(amount) and totalSupply drops. Set useTokenBurn=false to transfer the burn share to burnAddress (0x…dEaD) instead. Chainlink VRF v2.5 coordinator + 500 gwei key hash from docs.chain.link (checked 2026-11-28). Set VRF_SUBSCRIPTION_ID. Gas pool swaps SHIB->WETH on Uniswap V2.",
+  "name": "SHIB Burn Lotto (Ethereum mainnet)",
+  "chainId": 1,
+  "token": "0x95aD61b0a150d79219dCF64E1E6Cc01f0B64C4cE",
+  "deployMockToken": false,
+  "ticketPrice": "100000000000000000000000",
+  "roundDurationSeconds": 604800,
+  "firstRoundEnd": 0,
+  "claimWindowSeconds": 2592000,
+  "randomnessTimeoutSeconds": 86400,
+  "minTicketsPerEntry": 1,
+  "maxTicketsPerWallet": 0,
+  "split": {
+    "winnerBps": 5000,
+    "burnBps": 4500,
+    "gasPoolBps": 500,
+    "feeBps": 0
+  },
+  "burnAddress": "0x000000000000000000000000000000000000dEaD",
+  "useTokenBurn": true,
+  "feeRecipient": "0x0000000000000000000000000000000000000000",
+  "unclaimedPolicy": "burn",
+  "relayedEntriesEnabled": false,
+  "randomness": {
+    "type": "chainlink",
+    "coordinator": "0xD7f86b4b8Cae7D942340FF628F82735b7a20893a",
+    "keyHash": "0x3fd2fec10d06ee8f65e7f2e95f5c56511359ece3f33960ad8a866ae24a8ff10b",
+    "subscriptionId": "0",
+    "callbackGasLimit": 500000,
+    "requestConfirmations": 3,
+    "nativePayment": false
+  },
+  "gasPool": {
+    "deploySwapper": true,
+    "receiver": "0x0000000000000000000000000000000000000000",
+    "router": "0x7a250d5630B4cF539739dF2C5dAcb4c659F2488D",
+    "wrappedNative": "0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2",
+    "refillRecipient": "0x0000000000000000000000000000000000000000",
+    "keeper": "0x0000000000000000000000000000000000000000"
+  }
+}

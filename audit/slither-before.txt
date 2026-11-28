@@ -1,0 +1,176 @@
+
+Detector: reentrancy-balance
+Reentrancy in GasPoolSwapper.swap(uint256,uint256,uint256) (src/gas/GasPoolSwapper.sol#85-115):
+	External call allowing reentrancy:
+	- router.swapExactTokensForTokensSupportingFeeOnTransferTokens(amountIn,minNativeOut,p,address(this),deadline) (src/gas/GasPoolSwapper.sol#104-106)
+	Balance read before the call:
+	- before = IERC20(address(wrappedNative)).balanceOf(address(this)) (src/gas/GasPoolSwapper.sol#103)
+	Possible stale balance used after the call in a condition:
+	- nativeOut < minNativeOut (src/gas/GasPoolSwapper.sol#108)
+		- stale variable `nativeOut`
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#reentrancy-vulnerabilities
+
+Detector: incorrect-equality
+BurnLotto._pull(address,uint256) (src/BurnLotto.sol#573-578) uses a dangerous strict equality:
+	- received == 0 (src/BurnLotto.sol#577)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#dangerous-strict-equalities
+
+Detector: reentrancy-no-eth
+Reentrancy in BurnLotto._requestRandomness(uint256) (src/BurnLotto.sol#637-653):
+	External calls:
+	- requestId = randomness.requestRandomness() (src/BurnLotto.sol#640-652)
+	State variables written after the call(s):
+	- r.requestId = 0 (src/BurnLotto.sol#642)
+	BurnLotto._rounds (src/BurnLotto.sol#172) can be used in cross function reentrancies:
+	- BurnLotto._lastOf(uint256,uint256) (src/BurnLotto.sol#764-768)
+	- BurnLotto._nextAction() (src/BurnLotto.sol#728-749)
+	- BurnLotto.constructor(BurnLotto.Config) (src/BurnLotto.sol#239-285)
+	- BurnLotto.currentRound() (src/BurnLotto.sol#468-471)
+	- BurnLotto.getRound(uint256) (src/BurnLotto.sol#464-466)
+	- BurnLotto.isClaimable(uint256) (src/BurnLotto.sol#539-543)
+	- BurnLotto.onRandomness(uint256,uint256) (src/BurnLotto.sol#387-406)
+	- BurnLotto.ownerOfTicket(uint256,uint256) (src/BurnLotto.sol#522-525)
+	- BurnLotto.potOf(uint256) (src/BurnLotto.sol#474-477)
+	- r.requestId = requestId (src/BurnLotto.sol#646)
+	BurnLotto._rounds (src/BurnLotto.sol#172) can be used in cross function reentrancies:
+	- BurnLotto._lastOf(uint256,uint256) (src/BurnLotto.sol#764-768)
+	- BurnLotto._nextAction() (src/BurnLotto.sol#728-749)
+	- BurnLotto.constructor(BurnLotto.Config) (src/BurnLotto.sol#239-285)
+	- BurnLotto.currentRound() (src/BurnLotto.sol#468-471)
+	- BurnLotto.getRound(uint256) (src/BurnLotto.sol#464-466)
+	- BurnLotto.isClaimable(uint256) (src/BurnLotto.sol#539-543)
+	- BurnLotto.onRandomness(uint256,uint256) (src/BurnLotto.sol#387-406)
+	- BurnLotto.ownerOfTicket(uint256,uint256) (src/BurnLotto.sol#522-525)
+	- BurnLotto.potOf(uint256) (src/BurnLotto.sol#474-477)
+	- r.requestId = 0 (src/BurnLotto.sol#650)
+	BurnLotto._rounds (src/BurnLotto.sol#172) can be used in cross function reentrancies:
+	- BurnLotto._lastOf(uint256,uint256) (src/BurnLotto.sol#764-768)
+	- BurnLotto._nextAction() (src/BurnLotto.sol#728-749)
+	- BurnLotto.constructor(BurnLotto.Config) (src/BurnLotto.sol#239-285)
+	- BurnLotto.currentRound() (src/BurnLotto.sol#468-471)
+	- BurnLotto.getRound(uint256) (src/BurnLotto.sol#464-466)
+	- BurnLotto.isClaimable(uint256) (src/BurnLotto.sol#539-543)
+	- BurnLotto.onRandomness(uint256,uint256) (src/BurnLotto.sol#387-406)
+	- BurnLotto.ownerOfTicket(uint256,uint256) (src/BurnLotto.sol#522-525)
+	- BurnLotto.potOf(uint256) (src/BurnLotto.sol#474-477)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#reentrancy-vulnerabilities-2
+
+Detector: uninitialized-local
+BurnLotto._closeRound().carried (src/BurnLotto.sol#611) is a local variable never initialized
+BurnLotto._expire(uint256).toRound (src/BurnLotto.sol#691) is a local variable never initialized
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#uninitialized-local-variables
+
+Detector: reentrancy-benign
+Reentrancy in BurnLotto._expire(uint256) (src/BurnLotto.sol#683-701):
+	External calls:
+	- _burn(id,amount) (src/BurnLotto.sol#694)
+		- IBurnableToken(address(token)).burn(amount) (src/BurnLotto.sol#706)
+	State variables written after the call(s):
+	- _advanceExpiryCursor() (src/BurnLotto.sol#700)
+		- expiryCursor = c (src/BurnLotto.sol#718)
+Reentrancy in BurnLotto._requestRandomness(uint256) (src/BurnLotto.sol#637-653):
+	External calls:
+	- requestId = randomness.requestRandomness() (src/BurnLotto.sol#640-652)
+	State variables written after the call(s):
+	- requestToRound[requestId] = id (src/BurnLotto.sol#647)
+Reentrancy in BurnLotto.enterForWithPermit(BurnLotto.EnterRequest,bytes,uint256,uint8,bytes32,bytes32) (src/BurnLotto.sol#317-328):
+	External calls:
+	- _tryPermit(req.player,req.tickets * ticketPrice,permitDeadline,v,r,s) (src/BurnLotto.sol#326)
+		- IERC20Permit(address(token)).permit(owner_,address(this),value,deadline,v,r,s) (src/BurnLotto.sol#581)
+	State variables written after the call(s):
+	- _enter(req.player,req.tickets) (src/BurnLotto.sol#327)
+		- _playerRangeIdx[id][player].push(_ranges[id].length) (src/BurnLotto.sol#562)
+	- _enter(req.player,req.tickets) (src/BurnLotto.sol#327)
+		- _ranges[id].push(TicketRange({owner:player,first:uint96(first)})) (src/BurnLotto.sol#563)
+	- _enter(req.player,req.tickets) (src/BurnLotto.sol#327)
+		- r.totalTickets = first + numTickets (src/BurnLotto.sol#564)
+		- r.entered += received (src/BurnLotto.sol#565)
+	- _enter(req.player,req.tickets) (src/BurnLotto.sol#327)
+		- liabilities += received (src/BurnLotto.sol#568)
+	- _enter(req.player,req.tickets) (src/BurnLotto.sol#327)
+		- ticketsOf[id][player] = held (src/BurnLotto.sol#566)
+	- _enter(req.player,req.tickets) (src/BurnLotto.sol#327)
+		- totalEntered += received (src/BurnLotto.sol#567)
+Reentrancy in BurnLotto.enterWithPermit(uint256,uint256,uint8,bytes32,bytes32) (src/BurnLotto.sol#299-306):
+	External calls:
+	- _tryPermit(msg.sender,numTickets * ticketPrice,permitDeadline,v,r,s) (src/BurnLotto.sol#304)
+		- IERC20Permit(address(token)).permit(owner_,address(this),value,deadline,v,r,s) (src/BurnLotto.sol#581)
+	State variables written after the call(s):
+	- _enter(msg.sender,numTickets) (src/BurnLotto.sol#305)
+		- _playerRangeIdx[id][player].push(_ranges[id].length) (src/BurnLotto.sol#562)
+	- _enter(msg.sender,numTickets) (src/BurnLotto.sol#305)
+		- _ranges[id].push(TicketRange({owner:player,first:uint96(first)})) (src/BurnLotto.sol#563)
+	- _enter(msg.sender,numTickets) (src/BurnLotto.sol#305)
+		- r.totalTickets = first + numTickets (src/BurnLotto.sol#564)
+		- r.entered += received (src/BurnLotto.sol#565)
+	- _enter(msg.sender,numTickets) (src/BurnLotto.sol#305)
+		- liabilities += received (src/BurnLotto.sol#568)
+	- _enter(msg.sender,numTickets) (src/BurnLotto.sol#305)
+		- ticketsOf[id][player] = held (src/BurnLotto.sol#566)
+	- _enter(msg.sender,numTickets) (src/BurnLotto.sol#305)
+		- totalEntered += received (src/BurnLotto.sol#567)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#reentrancy-vulnerabilities-3
+
+Detector: reentrancy-events
+Reentrancy in ChainlinkVRFV25Provider.requestRandomness() (src/randomness/ChainlinkVRFV25Provider.sol#75-88):
+	External calls:
+	- requestId = coordinator.requestRandomWords(VRFV2PlusClient.RandomWordsRequest({keyHash:keyHash,subId:subscriptionId,requestConfirmations:requestConfirmations,callbackGasLimit:callbackGasLimit,numWords:1,extraArgs:VRFV2PlusClient._argsToBytes(VRFV2PlusClient.ExtraArgsV1({nativePayment:nativePayment}))})) (src/randomness/ChainlinkVRFV25Provider.sol#77-86)
+	Event emitted after the call(s):
+	- RandomnessRequested(requestId) (src/randomness/ChainlinkVRFV25Provider.sol#87)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#reentrancy-vulnerabilities-4
+
+Detector: timestamp
+BurnLotto.constructor(BurnLotto.Config) (src/BurnLotto.sol#239-285) uses timestamp for comparisons
+	Dangerous comparisons:
+	- firstEnd <= block.timestamp (src/BurnLotto.sol#256)
+BurnLotto.claim(uint256) (src/BurnLotto.sol#363-375) uses timestamp for comparisons
+	Dangerous comparisons:
+	- r.status != RoundStatus.Settled || r.winner == address(0) || r.prize == 0 || r.prizeClaimed || r.prizeExpired || block.timestamp > r.claimDeadline (src/BurnLotto.sol#366-367)
+BurnLotto.ownerOfTicket(uint256,uint256) (src/BurnLotto.sol#522-525) uses timestamp for comparisons
+	Dangerous comparisons:
+	- ticket >= _rounds[roundId].totalTickets (src/BurnLotto.sol#523)
+BurnLotto.isClaimable(uint256) (src/BurnLotto.sol#539-543) uses timestamp for comparisons
+	Dangerous comparisons:
+	- r.status == RoundStatus.Settled && r.winner != address(0) && r.prize > 0 && ! r.prizeClaimed && ! r.prizeExpired && block.timestamp <= r.claimDeadline (src/BurnLotto.sol#541-542)
+BurnLotto._enter(address,uint256) (src/BurnLotto.sol#549-570) uses timestamp for comparisons
+	Dangerous comparisons:
+	- r.status != RoundStatus.Open || block.timestamp >= r.endTime (src/BurnLotto.sol#555)
+BurnLotto._verifyRequest(BurnLotto.EnterRequest,bytes) (src/BurnLotto.sol#584-591) uses timestamp for comparisons
+	Dangerous comparisons:
+	- block.timestamp > req.deadline (src/BurnLotto.sol#586)
+BurnLotto._closeRound() (src/BurnLotto.sol#593-624) uses timestamp for comparisons
+	Dangerous comparisons:
+	- block.timestamp < r.endTime (src/BurnLotto.sol#596)
+	- nextEnd <= block.timestamp (src/BurnLotto.sol#601)
+BurnLotto._retryDraw() (src/BurnLotto.sol#626-635) uses timestamp for comparisons
+	Dangerous comparisons:
+	- r.requestId != 0 && block.timestamp < uint256(r.drawRequestedAt) + randomnessTimeout (src/BurnLotto.sol#630)
+BurnLotto._expire(uint256) (src/BurnLotto.sol#683-701) uses timestamp for comparisons
+	Dangerous comparisons:
+	- r.status != RoundStatus.Settled || r.prize == 0 || r.prizeClaimed || r.prizeExpired || block.timestamp <= r.claimDeadline (src/BurnLotto.sol#686-687)
+BurnLotto._nextAction() (src/BurnLotto.sol#728-749) uses timestamp for comparisons
+	Dangerous comparisons:
+	- pending == 0 && block.timestamp >= _rounds[id].endTime (src/BurnLotto.sol#732)
+	- p.requestId == 0 || block.timestamp >= uint256(p.drawRequestedAt) + randomnessTimeout (src/BurnLotto.sol#735)
+	- r.status == RoundStatus.Settled && r.prize > 0 && ! r.prizeClaimed && ! r.prizeExpired && block.timestamp > r.claimDeadline (src/BurnLotto.sol#743-744)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#block-timestamp
+
+Detector: cyclomatic-complexity
+BurnLotto.constructor(BurnLotto.Config) (src/BurnLotto.sol#239-285) has a high cyclomatic complexity (14).
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#cyclomatic-complexity
+
+Detector: low-level-calls
+Low level call in GasPoolSwapper.swap(uint256,uint256,uint256) (src/gas/GasPoolSwapper.sol#85-115):
+	- (ok,None) = refillRecipient.call{value: nativeOut}() (src/gas/GasPoolSwapper.sol#112)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#low-level-calls
+
+Detector: unindexed-event-address
+Event GasPoolSwapper.RouterSet(address,address[]) (src/gas/GasPoolSwapper.sol#46) has address parameters but no indexed parameters
+Event GasPoolSwapper.RefillRecipientSet(address) (src/gas/GasPoolSwapper.sol#47) has address parameters but no indexed parameters
+Event GasPoolSwapper.KeeperSet(address,bool) (src/gas/GasPoolSwapper.sol#48) has address parameters but no indexed parameters
+Event ChainlinkVRFV25Provider.ConsumerSet(address) (src/randomness/ChainlinkVRFV25Provider.sol#29) has address parameters but no indexed parameters
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#unindexed-event-address-parameters
+. analyzed (45 contracts with 102 detectors), 26 result(s) found
+'forge clean' running (wd: /workspace/shib-burn-lotto/contracts)
+'forge config --json' running
+'forge build --build-info --deny never --skip ./test/** ./script/** --force' running (wd: /workspace/shib-burn-lotto/contracts)

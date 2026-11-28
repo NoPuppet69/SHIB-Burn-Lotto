@@ -1,0 +1,19 @@
+{
+  "name": "burn-lotto-contracts",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Foundry contracts for SHIB Burn Lotto (Ethereum mainnet)",
+  "license": "MIT",
+  "scripts": {
+    "setup": "forge install foundry-rs/forge-std@v1.9.7 --no-git",
+    "build": "forge build",
+    "test": "forge test",
+    "test:ci": "FOUNDRY_PROFILE=ci forge test",
+    "fmt": "forge fmt",
+    "analyze": "bash ../scripts/analyze.sh",
+    "analyze:ci": "bash ../scripts/analyze.sh --ci"
+  },
+  "devDependencies": {
+    "@openzeppelin/contracts": "5.6.1"
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "_notes": "Anvil/local testing: deploys MockSHIB (public burn(uint256) like mainnet SHIB, no permit, no pause, no owner, no blacklist, faucet) and MockRandomnessProvider (anyone can fulfill). useTokenBurn=true so settlement calls burn() and totalSupply drops. Not for production.",
+  "name": "Local Anvil",
+  "chainId": 31337,
+  "token": "0x0000000000000000000000000000000000000000",
+  "deployMockToken": true,
+  "ticketPrice": "100000000000000000000000",
+  "roundDurationSeconds": 3600,
+  "firstRoundEnd": 0,
+  "claimWindowSeconds": 86400,
+  "randomnessTimeoutSeconds": 600,
+  "minTicketsPerEntry": 1,
+  "maxTicketsPerWallet": 0,
+  "split": {
+    "winnerBps": 5000,
+    "burnBps": 5000,
+    "gasPoolBps": 0,
+    "feeBps": 0
+  },
+  "burnAddress": "0x000000000000000000000000000000000000dEaD",
+  "useTokenBurn": true,
+  "feeRecipient": "0x0000000000000000000000000000000000000000",
+  "unclaimedPolicy": "burn",
+  "relayedEntriesEnabled": true,
+  "randomness": {
+    "type": "mock"
+  },
+  "gasPool": {
+    "deploySwapper": false,
+    "receiver": "0x0000000000000000000000000000000000000000",
+    "router": "0x0000000000000000000000000000000000000000",
+    "wrappedNative": "0x0000000000000000000000000000000000000000",
+    "refillRecipient": "0x0000000000000000000000000000000000000000",
+    "keeper": "0x0000000000000000000000000000000000000000"
+  }
+}

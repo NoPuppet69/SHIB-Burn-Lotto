@@ -1,0 +1,22 @@
+{
+  "name": "burn-lotto-relayer",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Optional relayer (gasless entries), keeper (draws/fulfillment) and gas-pool swap cron for Burn Lotto",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "relayer": "node --env-file=.env --import tsx src/server.ts",
+    "keeper": "node --env-file=.env --import tsx src/keeper.ts",
+    "swap-gas-pool": "node --env-file=.env --import tsx src/swap-gas-pool.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "viem": "^2.21.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0"
+  }
+}

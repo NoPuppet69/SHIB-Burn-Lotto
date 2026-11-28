@@ -1,0 +1,63 @@
+# Burn Lotto — Foundry config
+#
+# Supported targets:
+#   FOUNDRY_PROFILE=mainnet  / --rpc-url mainnet   (Ethereum, original SHIB)
+#   FOUNDRY_PROFILE=sepolia  / --rpc-url sepolia   (MockSHIB + Chainlink VRF v2.5)
+#   FOUNDRY_PROFILE=local    / --rpc-url localhost (anvil, MockSHIB + mock randomness)
+#
+# evm_version is "cancun" (Dencun), which Ethereum mainnet and Sepolia have supported
+# since 2024. solc 0.8.28 also knows "prague"; cancun is the conservative choice and is
+# enough for the contracts (they do not rely on Prague-only opcodes).
+
+[profile.default]
+src = "src"
+test = "test"
+script = "script"
+out = "out"
+libs = ["node_modules", "lib", "vendor"]
+solc_version = "0.8.28"
+evm_version = "cancun"
+optimizer = true
+optimizer_runs = 200
+via_ir = false
+bytecode_hash = "none"
+fs_permissions = [{ access = "read", path = "./script/config" }]
+
+[profile.default.lint]
+lint_on_build = false
+
+[profile.default.fuzz]
+runs = 512
+
+[profile.default.invariant]
+runs = 64
+depth = 64
+fail_on_revert = false
+
+# Named aliases for the three supported targets (same compiler settings as default).
+[profile.mainnet]
+evm_version = "cancun"
+
+[profile.sepolia]
+evm_version = "cancun"
+
+[profile.local]
+evm_version = "cancun"
+
+# Compiles and tests the unsupported extras/ folder (blockhash provider). Not for CI.
+[profile.extras]
+test = "extras"
+ffi = false
+
+[profile.ci]
+fuzz = { runs = 2048 }
+invariant = { runs = 256, depth = 128 }
+
+[rpc_endpoints]
+mainnet = "${MAINNET_RPC_URL}"
+sepolia = "${SEPOLIA_RPC_URL}"
+localhost = "http://127.0.0.1:8545"
+
+[etherscan]
+mainnet = { key = "${ETHERSCAN_API_KEY}", chain = 1 }
+sepolia = { key = "${ETHERSCAN_API_KEY}", chain = 11155111 }

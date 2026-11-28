@@ -1,0 +1,9 @@
+
+Detector: cyclomatic-complexity
+BurnLotto.constructor(BurnLotto.Config) (src/BurnLotto.sol#251-299) has a high cyclomatic complexity (14).
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#cyclomatic-complexity
+/workspace/shib-burn-lotto/contracts analyzed (45 contracts with 101 detectors), 1 result(s) found
+INFO:Slither:/workspace/shib-burn-lotto/audit/slither.json exists already, the overwrite is prevented
+'forge clean' running (wd: /workspace/shib-burn-lotto/contracts)
+'forge config --json' running
+'forge build --build-info --deny never --skip ./test/** ./script/** --force' running (wd: /workspace/shib-burn-lotto/contracts)

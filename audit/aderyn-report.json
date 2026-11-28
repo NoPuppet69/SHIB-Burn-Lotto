@@ -1,0 +1,358 @@
+{
+  "files_summary": {
+    "total_source_units": 7,
+    "total_sloc": 832
+  },
+  "files_details": {
+    "files_details": [
+      {
+        "file_path": "src/BurnLotto.sol",
+        "n_sloc": 592
+      },
+      {
+        "file_path": "src/gas/GasPoolSwapper.sol",
+        "n_sloc": 121
+      },
+      {
+        "file_path": "src/interfaces/IAutomationCompatible.sol",
+        "n_sloc": 5
+      },
+      {
+        "file_path": "src/interfaces/IBurnableToken.sol",
+        "n_sloc": 4
+      },
+      {
+        "file_path": "src/interfaces/IRandomnessProvider.sol",
+        "n_sloc": 8
+      },
+      {
+        "file_path": "src/interfaces/IUniswapV2RouterLike.sol",
+        "n_sloc": 15
+      },
+      {
+        "file_path": "src/randomness/ChainlinkVRFV25Provider.sol",
+        "n_sloc": 87
+      }
+    ]
+  },
+  "issue_count": {
+    "high": 0,
+    "low": 3
+  },
+  "high_issues": {
+    "issues": []
+  },
+  "low_issues": {
+    "issues": [
+      {
+        "title": "Centralization Risk",
+        "description": "Contracts have owners with privileged rights to perform admin tasks and need to be trusted to not perform malicious updates or drain funds.",
+        "detector_name": "centralization-risk",
+        "instances": [
+          {
+            "contract_path": "src/BurnLotto.sol",
+            "line_no": 40,
+            "src": "2482:12",
+            "src_char": "2482:12"
+          },
+          {
+            "contract_path": "src/BurnLotto.sol",
+            "line_no": 464,
+            "src": "21409:9",
+            "src_char": "21407:9"
+          },
+          {
+            "contract_path": "src/BurnLotto.sol",
+            "line_no": 468,
+            "src": "21478:9",
+            "src_char": "21476:9"
+          },
+          {
+            "contract_path": "src/BurnLotto.sol",
+            "line_no": 472,
+            "src": "21578:9",
+            "src_char": "21576:9"
+          },
+          {
+            "contract_path": "src/BurnLotto.sol",
+            "line_no": 478,
+            "src": "21817:9",
+            "src_char": "21815:9"
+          },
+          {
+            "contract_path": "src/gas/GasPoolSwapper.sol",
+            "line_no": 31,
+            "src": "1895:12",
+            "src_char": "1895:12"
+          },
+          {
+            "contract_path": "src/gas/GasPoolSwapper.sol",
+            "line_no": 141,
+            "src": "6703:9",
+            "src_char": "6703:9"
+          },
+          {
+            "contract_path": "src/gas/GasPoolSwapper.sol",
+            "line_no": 145,
+            "src": "6818:9",
+            "src_char": "6818:9"
+          },
+          {
+            "contract_path": "src/gas/GasPoolSwapper.sol",
+            "line_no": 149,
+            "src": "6922:9",
+            "src_char": "6922:9"
+          },
+          {
+            "contract_path": "src/gas/GasPoolSwapper.sol",
+            "line_no": 154,
+            "src": "7124:9",
+            "src_char": "7124:9"
+          },
+          {
+            "contract_path": "src/randomness/ChainlinkVRFV25Provider.sol",
+            "line_no": 18,
+            "src": "1101:12",
+            "src_char": "1101:12"
+          },
+          {
+            "contract_path": "src/randomness/ChainlinkVRFV25Provider.sol",
+            "line_no": 61,
+            "src": "2558:9",
+            "src_char": "2558:9"
+          },
+          {
+            "contract_path": "src/randomness/ChainlinkVRFV25Provider.sol",
+            "line_no": 74,
+            "src": "2966:9",
+            "src_char": "2966:9"
+          }
+        ]
+      },
+      {
+        "title": "Large Numeric Literal",
+        "description": "Large literal values multiples of 10000 can be replaced with scientific notation.Use `e` notation, for example: `1e18`, instead of its full numeric value.",
+        "detector_name": "large-numeric-literal",
+        "instances": [
+          {
+            "contract_path": "src/BurnLotto.sol",
+            "line_no": 54,
+            "src": "2867:6",
+            "src_char": "2867:6"
+          },
+          {
+            "contract_path": "src/gas/GasPoolSwapper.sol",
+            "line_no": 34,
+            "src": "1994:6",
+            "src_char": "1994:6"
+          }
+        ]
+      },
+      {
+        "title": "Local Variable Shadows State Variable",
+        "description": "Rename the local variable that shadows another state variable.",
+        "detector_name": "local-variable-shadowing",
+        "instances": [
+          {
+            "contract_path": "src/BurnLotto.sol",
+            "line_no": 80,
+            "src": "3881:5",
+            "src_char": "3881:5"
+          },
+          {
+            "contract_path": "src/BurnLotto.sol",
+            "line_no": 81,
+            "src": "3932:11",
+            "src_char": "3932:11"
+          },
+          {
+            "contract_path": "src/BurnLotto.sol",
+            "line_no": 82,
+            "src": "3986:13",
+            "src_char": "3986:13"
+          },
+          {
+            "contract_path": "src/BurnLotto.sol",
+            "line_no": 84,
+            "src": "4143:11",
+            "src_char": "4143:11"
+          },
+          {
+            "contract_path": "src/BurnLotto.sol",
+            "line_no": 85,
+            "src": "4206:17",
+            "src_char": "4206:17"
+          },
+          {
+            "contract_path": "src/BurnLotto.sol",
+            "line_no": 86,
+            "src": "4300:18",
+            "src_char": "4300:18"
+          },
+          {
+            "contract_path": "src/BurnLotto.sol",
+            "line_no": 87,
+            "src": "4358:19",
+            "src_char": "4358:19"
+          },
+          {
+            "contract_path": "src/BurnLotto.sol",
+            "line_no": 88,
+            "src": "4422:9",
+            "src_char": "4422:9"
+          },
+          {
+            "contract_path": "src/BurnLotto.sol",
+            "line_no": 89,
+            "src": "4448:7",
+            "src_char": "4448:7"
+          },
+          {
+            "contract_path": "src/BurnLotto.sol",
+            "line_no": 90,
+            "src": "4472:10",
+            "src_char": "4472:10"
+          },
+          {
+            "contract_path": "src/BurnLotto.sol",
+            "line_no": 91,
+            "src": "4499:6",
+            "src_char": "4499:6"
+          },
+          {
+            "contract_path": "src/BurnLotto.sol",
+            "line_no": 92,
+            "src": "4523:11",
+            "src_char": "4523:11"
+          },
+          {
+            "contract_path": "src/BurnLotto.sol",
+            "line_no": 93,
+            "src": "4601:12",
+            "src_char": "4601:12"
+          },
+          {
+            "contract_path": "src/BurnLotto.sol",
+            "line_no": 94,
+            "src": "4697:15",
+            "src_char": "4697:15"
+          },
+          {
+            "contract_path": "src/BurnLotto.sol",
+            "line_no": 95,
+            "src": "4803:12",
+            "src_char": "4803:12"
+          },
+          {
+            "contract_path": "src/BurnLotto.sol",
+            "line_no": 96,
+            "src": "4884:15",
+            "src_char": "4884:15"
+          },
+          {
+            "contract_path": "src/BurnLotto.sol",
+            "line_no": 97,
+            "src": "4914:21",
+            "src_char": "4914:21"
+          },
+          {
+            "contract_path": "src/BurnLotto.sol",
+            "line_no": 98,
+            "src": "5007:10",
+            "src_char": "5007:10"
+          }
+        ]
+      }
+    ]
+  },
+  "detectors_used": [
+    "abi-encode-packed-hash-collision",
+    "arbitrary-transfer-from",
+    "assert-state-change",
+    "block-timestamp-deadline",
+    "boolean-equality",
+    "builtin-symbol-shadowing",
+    "centralization-risk",
+    "constant-function-changes-state",
+    "constant-function-contains-assembly",
+    "contract-locks-ether",
+    "costly-loop",
+    "dangerous-unary-operator",
+    "dead-code",
+    "delegate-call-unchecked-address",
+    "delegatecall-in-loop",
+    "delete-nested-mapping",
+    "deprecated-oz-function",
+    "division-before-multiplication",
+    "dynamic-array-length-assignment",
+    "ecrecover",
+    "empty-block",
+    "empty-require-revert",
+    "enumerable-loop-removal",
+    "eth-send-unchecked-address",
+    "experimental-encoder",
+    "function-initializing-state",
+    "function-pointer-in-constructor",
+    "function-selector-collision",
+    "inconsistent-type-names",
+    "incorrect-caret-operator",
+    "incorrect-erc20-interface",
+    "incorrect-erc721-interface",
+    "incorrect-shift-order",
+    "incorrect-use-of-modifier",
+    "internal-function-used-once",
+    "large-numeric-literal",
+    "literal-instead-of-constant",
+    "local-variable-shadowing",
+    "missing-inheritance",
+    "misused-boolean",
+    "modifier-used-only-once",
+    "msg-value-in-loop",
+    "multiple-constructors",
+    "multiple-placeholders",
+    "nested-struct-in-mapping",
+    "non-reentrant-not-first",
+    "out-of-order-retryable",
+    "pre-declared-local-variable-usage",
+    "push-zero-opcode",
+    "redundant-statement",
+    "reentrancy-state-change",
+    "require-revert-in-loop",
+    "return-bomb",
+    "reused-contract-name",
+    "rtlo",
+    "selfdestruct",
+    "signed-integer-storage-array",
+    "solmate-safe-transfer-lib",
+    "state-change-without-event",
+    "state-no-address-check",
+    "state-variable-could-be-constant",
+    "state-variable-could-be-immutable",
+    "state-variable-init-order",
+    "state-variable-read-external",
+    "state-variable-shadowing",
+    "storage-array-length-not-cached",
+    "storage-array-memory-edit",
+    "strict-equality-contract-balance",
+    "tautological-compare",
+    "tautology-or-contradiction",
+    "todo",
+    "tx-origin-used-for-auth",
+    "unchecked-low-level-call",
+    "unchecked-return",
+    "unchecked-send",
+    "uninitialized-local-variable",
+    "unprotected-initializer",
+    "unsafe-casting",
+    "unsafe-erc20-operation",
+    "unsafe-oz-erc721-mint",
+    "unspecific-solidity-pragma",
+    "unused-error",
+    "unused-import",
+    "unused-public-function",
+    "unused-state-variable",
+    "void-constructor",
+    "weak-randomness",
+    "yul-return"
+  ]
+}
