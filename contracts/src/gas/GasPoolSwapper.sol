@@ -10,24 +10,16 @@ import {ReentrancyGuard} from "@openzeppelin/contracts/utils/ReentrancyGuard.sol
 import {IUniswapV2RouterLike, IWrappedNative} from "../interfaces/IUniswapV2RouterLike.sol";
 
 /// @title GasPoolSwapper (optional module)
-/// @notice Receives the lotto's gasPoolBps share in the ticket token and swaps it to the
-///         chain's native gas coin (ETH/BNB/POL/AVAX/BONE...) via any Uniswap-V2-style
-///         router, then sends it to the relayer/keeper wallet that pays gas for gasless
-///         entries and draws.
-/// @dev    Swap path: token -> ... -> wrappedNative (token->token swap), then unwrap.
-///         This works on V2 forks that rename the ETH functions (e.g. "...AVAX").
-///
-///         MEV WARNING: a swap is sandwichable. Defences here:
-///         * `minNativeOut` must be > 0 and within `maxSlippageBps` of the router's spot
-///           quote (the quote itself can be manipulated in the same block, so this only
-///           protects against careless keepers, not determined searchers);
-///         * `maxSwapAmount` caps each swap so large pools are sold in slices;
-///         * swaps are keeper-only unless `permissionless` is enabled.
-///         Run the keeper through a private mempool (e.g. Flashbots Protect / MEV Blocker on
-///         Ethereum) where available, and compute minNativeOut off-chain from a TWAP/oracle.
-///
-///         The owner controls where the native coin goes (that is the point of the gas
-///         pool) but has no access to the lotto's pot or prizes.
+/// @notice Receives the lotto's gas-pool share, swaps it to the chain's native coin, and
+///         forwards the proceeds to the configured relayer/keeper recipient.
+/// @dev Swaps the ticket token to `wrappedNative`, then unwraps it. The token-to-token
+///      router path also supports V2 forks that use different native-coin method names.
+///      Swaps can be sandwiched. `minNativeOut` is checked against the router's spot quote,
+///      but that quote is manipulable and is not an oracle; this check mainly guards against
+///      keeper mistakes. `maxSwapAmount` limits each sale, and swaps are keeper-only unless
+///      permissionless mode is enabled. Where available, use a private mempool and calculate
+///      `minNativeOut` off-chain from a TWAP or independent oracle.
+///      The owner controls the gas-pool recipient, but cannot access lotto pot or prize funds.
 contract GasPoolSwapper is Ownable2Step, ReentrancyGuard {
     using SafeERC20 for IERC20;
 
