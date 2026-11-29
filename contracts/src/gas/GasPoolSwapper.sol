@@ -74,7 +74,6 @@ contract GasPoolSwapper is Ownable2Step, ReentrancyGuard {
     }
 
     receive() external payable {
-        // only accept native coin from unwrapping
         if (msg.sender != address(wrappedNative)) revert ZeroAddress();
     }
 
