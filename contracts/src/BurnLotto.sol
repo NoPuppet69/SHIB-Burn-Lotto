@@ -16,26 +16,15 @@ import {IRandomnessProvider, IRandomnessConsumer} from "./interfaces/IRandomness
 import {IBurnableToken} from "./interfaces/IBurnableToken.sol";
 import {IAutomationCompatible} from "./interfaces/IAutomationCompatible.sol";
 
-/// @title BurnLotto
-/// @notice Weekly (configurable) token burn + lottery. Holders buy tickets with an ERC-20
-///         token. When a round ends a random ticket wins `winnerBps` of the pot, and the
-///         rest is burned (sent to a burn address or burned via `burn()`), optionally
-///         minus a gas-pool share and an operator fee.
-/// @dev    Every address and parameter comes from the constructor (no hardcoded token or
-///         oracle). The supported deployment is original SHIB on Ethereum mainnet with
-///         Chainlink VRF v2.5. All timing uses `block.timestamp` (never `block.number`).
-///
-///         Trust model:
-///         * The split, ticket price, token, burn target, randomness provider and timings are
-///           immutable. The owner can never move pot or prize funds.
-///         * The owner can only pause NEW entries (draws, settlement, claims and expiry keep
-///           working) and toggle relayed (gasless) entries.
-///         * Every lifecycle step (close, retry, settle, claim, expire) is permissionless.
-///
-///         Timing uses `block.timestamp` throughout (never `block.number`) because rounds,
-///         claim windows and VRF timeouts are specified in seconds. A validator can skew a
-///         timestamp by a few seconds; that does not materially affect a weekly draw or a
-///         24-hour randomness timeout.
+////// @title BurnLotto
+/// @notice Configurable ERC-20 ticket lottery that awards a share of each pot and burns
+///         the remainder, with optional gas-pool and operator-fee allocations.
+/// @dev Deployment parameters and economic terms are fixed at construction. The owner
+///      cannot withdraw or redirect pot or prize funds; lifecycle operations are
+///      permissionless, while the owner may pause new entries and toggle relayed entries.
+///      The supported deployment is original SHIB on Ethereum mainnet with Chainlink VRF
+///      v2.5. Time-based rules use `block.timestamp`; minor validator timestamp variation
+///      is accepted for the configured round and timeout durations.
 contract BurnLotto is
     Ownable2Step,
     Pausable,
